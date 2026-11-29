@@ -12,6 +12,7 @@ import java.security.SignatureException;
 import javax.crypto.SecretKey;
 import org.bouncycastle.openssl.PEMException;
 import extension.helpers.jws.JWSToken;
+import extension.helpers.jws.JWSToken.Algorithm;
 import extension.helpers.jws.JsonToken;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -305,7 +306,10 @@ public class JWSEditPanel extends javax.swing.JPanel {
         JWSToken.Header header = this.getHeader();
         JWSToken.Payload payload = this.getPayload();
         try {
-            if (JWSToken.SYMMETRIC_KEY.contains(header.getAlgorithm())) {
+            if (Algorithm.NONE == header.getAlgorithm()) {
+                JWSToken token = new JWSToken(header, payload);
+                return token.getToken();
+            } else if (JWSToken.SYMMETRIC_KEY.contains(header.getAlgorithm())) {
                 JWSToken token = new JWSToken(header, payload);
                 byte[] signature = token.sign(this.toSecretKey());
                 token.getSignature().setEncodeBase64UrlByte(signature);

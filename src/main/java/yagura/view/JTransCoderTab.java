@@ -1,6 +1,5 @@
 package yagura.view;
 
-import burp.api.montoya.extension.ExtensionUnloadingHandler;
 import extension.helpers.BouncyUtil;
 import extend.util.external.CodecUtil;
 import extend.util.external.TransUtil;
@@ -26,6 +25,22 @@ import java.math.BigInteger;
 import java.util.HashSet;
 import java.util.concurrent.ExecutionException;
 import javax.swing.SwingWorker;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.math.BigDecimal;
+import java.text.ParseException;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Calendar;
+import java.util.Date;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
 import extend.util.external.FormatUtil;
 import extend.util.external.ThemeUI;
 import extend.util.external.TransUtil.ConvertCase;
@@ -43,22 +58,7 @@ import extension.helpers.StringUtil;
 import extension.helpers.SwingUtil;
 import extension.view.base.CustomTableModel;
 import extension.view.layout.VerticalFlowLayout;
-import java.awt.event.FocusEvent;
-import java.awt.event.FocusListener;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-import java.math.BigDecimal;
-import java.text.ParseException;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Calendar;
-import java.util.Date;
-import javax.swing.JSpinner;
-import javax.swing.JTextField;
+import burp.api.montoya.extension.ExtensionUnloadingHandler;
 import org.fife.ui.rsyntaxtextarea.SyntaxConstants;
 import yagura.model.JTransCoderProperty;
 import yagura.model.UniversalViewProperty;
@@ -66,6 +66,7 @@ import extension.burp.IBurpTab;
 import extension.helpers.DateUtil;
 import extension.helpers.SmartCodec;
 import extension.helpers.SmartFormat;
+import extension.helpers.TypeConverter;
 import extension.helpers.jws.JWKToken;
 import java.io.StringWriter;
 import java.security.InvalidParameterException;
@@ -644,6 +645,9 @@ public class JTransCoderTab extends javax.swing.JPanel implements IBurpTab, Exte
         pnlZenHan = new javax.swing.JPanel();
         rdoConvertHalf2Full = new javax.swing.JRadioButton();
         rdoConvertFull2Half = new javax.swing.JRadioButton();
+        pnlXWFUxJSON = new javax.swing.JPanel();
+        rdoConvertXWFU = new javax.swing.JRadioButton();
+        rdoConvertJSON = new javax.swing.JRadioButton();
         pnlFormat = new javax.swing.JPanel();
         rdoMinifyFormat = new javax.swing.JRadioButton();
         rdoBeautifyFormat = new javax.swing.JRadioButton();
@@ -2167,7 +2171,7 @@ public class JTransCoderTab extends javax.swing.JPanel implements IBurpTab, Exte
         pnlConvertAction.setLayout(new javax.swing.BoxLayout(pnlConvertAction, javax.swing.BoxLayout.PAGE_AXIS));
 
         pnlConverter.setBorder(javax.swing.BorderFactory.createTitledBorder("Convert"));
-        pnlConverter.setLayout(new java.awt.GridLayout(4, 1));
+        pnlConverter.setLayout(new java.awt.GridLayout(5, 1));
 
         btnConvert.setText("Convert");
         btnConvert.addActionListener(new java.awt.event.ActionListener() {
@@ -2212,6 +2216,20 @@ public class JTransCoderTab extends javax.swing.JPanel implements IBurpTab, Exte
         pnlZenHan.add(rdoConvertFull2Half);
 
         pnlConverter.add(pnlZenHan);
+
+        pnlXWFUxJSON.setLayout(new java.awt.GridLayout(1, 2));
+
+        btnConvertCase.add(rdoConvertXWFU);
+        rdoConvertXWFU.setText("JSON -> XWFU");
+        rdoConvertXWFU.setToolTipText("x-www-form-urlencoded");
+        pnlXWFUxJSON.add(rdoConvertXWFU);
+        rdoConvertXWFU.getAccessibleContext().setAccessibleDescription("");
+
+        btnConvertCase.add(rdoConvertJSON);
+        rdoConvertJSON.setText("XWFU -> JSON");
+        pnlXWFUxJSON.add(rdoConvertJSON);
+
+        pnlConverter.add(pnlXWFUxJSON);
 
         pnlConvertAction.add(pnlConverter);
 
@@ -5172,6 +5190,10 @@ public class JTransCoderTab extends javax.swing.JPanel implements IBurpTab, Exte
                 encode = TransUtil.translateHalfWidth2FullWidth(encode);
             } else if (this.rdoConvertFull2Half.isSelected()) {
                 encode = TransUtil.translateFullWidth2HalfWidth(encode);
+            } else if (this.rdoConvertXWFU.isSelected()) {
+                encode = TypeConverter.jsonToUrlEncoded(encode);
+            } else if (this.rdoConvertJSON.isSelected()) {
+                encode = TypeConverter.urlEncodedToJsonString(encode, this.getSelectEncode());
             }
             this.setOutput(encode);
         } catch (IOException ex) {
@@ -5588,6 +5610,7 @@ public class JTransCoderTab extends javax.swing.JPanel implements IBurpTab, Exte
     private javax.swing.JPanel pnlTranslator;
     private javax.swing.JPanel pnlUrl;
     private javax.swing.JPanel pnlWrap;
+    private javax.swing.JPanel pnlXWFUxJSON;
     private javax.swing.JPanel pnlZenHan;
     private javax.swing.JRadioButton rdoAll;
     private javax.swing.JRadioButton rdoAlphaNum;
@@ -5614,10 +5637,12 @@ public class JTransCoderTab extends javax.swing.JPanel implements IBurpTab, Exte
     private javax.swing.JRadioButton rdoConvertFull2Half;
     private javax.swing.JRadioButton rdoConvertHalf2Full;
     private javax.swing.JRadioButton rdoConvertHex2Bin;
+    private javax.swing.JRadioButton rdoConvertJSON;
     private javax.swing.JRadioButton rdoConvertKeyPairJWK;
     private javax.swing.JRadioButton rdoConvertKeyPairPEM;
     private javax.swing.JRadioButton rdoConvertLowlerCase;
     private javax.swing.JRadioButton rdoConvertUpperCase;
+    private javax.swing.JRadioButton rdoConvertXWFU;
     private javax.swing.ButtonGroup rdoEncodeDecodeGrp;
     private javax.swing.ButtonGroup rdoFormatGrp;
     private javax.swing.JRadioButton rdoGenerateCount1;
