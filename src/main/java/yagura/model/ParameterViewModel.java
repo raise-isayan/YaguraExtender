@@ -4,6 +4,7 @@ import burp.api.montoya.http.message.ContentType;
 import burp.api.montoya.http.message.params.HttpParameterType;
 import extension.helpers.SmartCodec;
 import extension.helpers.StringUtil;
+import extension.view.base.TableMapModel;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 import java.util.logging.Level;

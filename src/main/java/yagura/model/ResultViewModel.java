@@ -4,6 +4,7 @@ import extension.burp.HttpTarget;
 import extension.burp.MessageHighlightColor;
 import extension.helpers.StringUtil;
 import extension.view.base.NamedColor;
+import extension.view.base.TableMapModel;
 import java.awt.Color;
 import java.util.logging.Level;
 import java.util.logging.Logger;

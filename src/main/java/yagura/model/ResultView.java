@@ -3,6 +3,7 @@ package yagura.model;
 import burp.api.montoya.proxy.ProxyHttpRequestResponse;
 import extension.burp.HttpTarget;
 import extension.helpers.StringUtil;
+import extension.view.base.TableMapBase;
 
 /**
  *

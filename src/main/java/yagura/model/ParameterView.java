@@ -5,6 +5,7 @@ import burp.api.montoya.http.message.params.HttpParameter;
 import burp.api.montoya.http.message.params.HttpParameterType;
 import burp.api.montoya.http.message.params.ParsedHttpParameter;
 import extension.helpers.StringUtil;
+import extension.view.base.TableMapBase;
 import java.io.UnsupportedEncodingException;
 import java.util.Arrays;
 import java.util.logging.Logger;
