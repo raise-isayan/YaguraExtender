@@ -444,9 +444,11 @@ public class BurpExtension extends BurpExtensionImpl implements ExtensionUnloadi
         }
         EnumSet<UniversalViewProperty.BurpView> burpView = property.getBurpView();
         EnumSet<UniversalViewProperty.BurpToolBar> burpToolBar = property.getBurpToolBar();
+        BurpExtension.api().logging().logToOutput("ToolBar:" + burpToolBar);
         if (burpView.contains(UniversalViewProperty.BurpView.TOOL_BAR)) {
             api().userInterface().applyThemeToComponent(this.toolbar);
             this.toolbar.setFloatable(burpToolBar.contains(UniversalViewProperty.BurpToolBar.FLOATABLE));
+            BurpExtension.api().logging().logToOutput("ToolBar:" + this.toolbar);
             frame.add(this.toolbar, BorderLayout.NORTH);
         } else {
             this.toolbar.setFloatable(burpToolBar.contains(UniversalViewProperty.BurpToolBar.FLOATABLE));

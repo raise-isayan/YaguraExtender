@@ -373,11 +373,11 @@ public class BurpToolBar extends javax.swing.JPanel implements ExtensionUnloadin
         add(toolBar, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private final javax.swing.ImageIcon inspector_on_dark = new javax.swing.ImageIcon(getClass().getResource("/resources/Media/svg/dark/switch-on.svg"));
-    private final javax.swing.ImageIcon inspector_off_dark = new javax.swing.ImageIcon(getClass().getResource("/resources/Media/svg/dark/switch-off.svg"));
+//    private final javax.swing.ImageIcon inspector_on_dark = new javax.swing.ImageIcon(getClass().getResource("/resources/Media/svg/dark/switch-on.svg"));
+//    private final javax.swing.ImageIcon inspector_off_dark = new javax.swing.ImageIcon(getClass().getResource("/resources/Media/svg/dark/switch-off.svg"));
 
-    private final javax.swing.ImageIcon inspector_on_light = new javax.swing.ImageIcon(getClass().getResource("/resources/Media/svg/light/switch-on.svg"));
-    private final javax.swing.ImageIcon inspector_off_light = new javax.swing.ImageIcon(getClass().getResource("/resources/Media/svg/light/switch-off.svg"));
+//    private final javax.swing.ImageIcon inspector_on_light = new javax.swing.ImageIcon(getClass().getResource("/resources/Media/svg/light/switch-on.svg"));
+//    private final javax.swing.ImageIcon inspector_off_light = new javax.swing.ImageIcon(getClass().getResource("/resources/Media/svg/light/switch-off.svg"));
 
     private final ChangeListener tglButtonChangeListener = new ChangeListener() {
         @Override
@@ -826,21 +826,21 @@ public class BurpToolBar extends javax.swing.JPanel implements ExtensionUnloadin
         }
     };
 
-    public void applyStyleTheme(Theme theme) {
-        switch (theme) {
-            case DARK: {
-                this.tglIntercept.setIcon(inspector_off_dark);
-                this.tglIntercept.setSelectedIcon(inspector_on_dark);
-                break;
-            }
-            case LIGHT: {
-                this.tglIntercept.setIcon(inspector_off_light);
-                this.tglIntercept.setSelectedIcon(inspector_on_light);
-                break;
-            }
-        }
-        this.tglIntercept.updateUI();
-    }
+//    public void applyStyleTheme(Theme theme) {
+//        switch (theme) {
+//            case DARK: {
+//                this.tglIntercept.setIcon(inspector_off_dark);
+//                this.tglIntercept.setSelectedIcon(inspector_on_dark);
+//                break;
+//            }
+//            case LIGHT: {
+//                this.tglIntercept.setIcon(inspector_off_light);
+//                this.tglIntercept.setSelectedIcon(inspector_on_light);
+//                break;
+//            }
+//        }
+//        this.tglIntercept.updateUI();
+//    }
 
     public void setIntercept(boolean interceptEnabled) {
         this.tglIntercept.setSelected(interceptEnabled);
