@@ -15,6 +15,8 @@ plugins {
     id 'org.asciidoctor.jvm.pdf' version '5.2.0'
 }
 
+version = "${release_version_major}.${release_version_minor}"
+
 repositories {
     mavenCentral()
 }
@@ -65,7 +67,8 @@ shadowJar {
 }
 
 task release(type: Zip, dependsOn: ['build', 'asciidoctor']) {
-    archiveBaseName ="${rootProject.name}_v${release_version_major}.${release_version_minor}"
+    archiveBaseName = rootProject.name
+    archiveFileName = providers.provider { "${archiveBaseName.get()}_v${archiveVersion.get()}.${archiveExtension.get()}" }
     destinationDirectory = file("${projectDir}")
     from rootProject.rootDir
     include '*'
