@@ -30,6 +30,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 
 /**
  *
@@ -244,8 +246,10 @@ public class BurpBrowser {
             String  fileName = BURP_CHROMIUM_EXTENSIONS.get(ext);
             if (fileName != null) {
                 File browserExtensions = new File(burpDir.toFile(), fileName);
-                browserExtensions.mkdir();
-                ZipUtil.decompressZip(launchJar.toFile(), browserExtensions, BURP_CHROMIUM_BROWSER + ext);
+                if (!browserExtensions.exists()) {
+                    browserExtensions.mkdir();
+                    ZipUtil.decompressZip(launchJar.toFile(), browserExtensions, BURP_CHROMIUM_BROWSER + ext);
+                }
             }
         }
     }

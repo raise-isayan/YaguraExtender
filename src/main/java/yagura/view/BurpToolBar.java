@@ -4,6 +4,7 @@ import burp.api.montoya.MontoyaApi;
 import burp.api.montoya.extension.ExtensionUnloadingHandler;
 import burp.api.montoya.ui.Theme;
 import extend.util.external.BurpBrowser;
+import extend.util.external.ZipUtil;
 import extension.burp.BurpConfig;
 import extension.burp.BurpUtil;
 import extension.helpers.FileUtil;
@@ -25,6 +26,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.JToggleButton;
+import javax.swing.SwingWorker;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.TableModelEvent;
@@ -520,18 +522,33 @@ public class BurpToolBar extends javax.swing.JPanel implements ExtensionUnloadin
     }//GEN-LAST:event_tglInterceptActionPerformed
 
     private void btnOpenBrowserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOpenBrowserActionPerformed
-        try {
-            BurpBrowser.copyBrowserExtension();
-            BurpBrowser.BrowserProfile profile = (BurpBrowser.BrowserProfile) this.modelProfile.getSelectedItem();
-            BurpConfig.RequestListener listener = BurpConfig.openBrowserRequestListener(api, 8080);
-            if (listener != null) {
-                this.browser.openBrowser((profile == null) ? BurpBrowser.BROWSER_PROFILE_DEFAULT : profile.getProfileKey(), listener.getListenerPort());
-            } else {
-                JOptionPane.showMessageDialog(null, "fail Open Browser");
+        SwingWorker swCopy = new SwingWorker<Boolean, Object>() {
+            @Override
+            protected Boolean doInBackground() throws Exception {
+                try {
+                    BurpBrowser.copyBrowserExtension();
+                } catch (IOException ex) {
+                    return false;
+                }
+                return true;
             }
-        } catch (IOException ex) {
-            logger.log(Level.SEVERE, ex.getMessage(), ex);
-        }
+
+            @Override
+            protected void process(List<Object> chunks) {
+            }
+
+            @Override
+            protected void done() {
+                BurpBrowser.BrowserProfile profile = (BurpBrowser.BrowserProfile) modelProfile.getSelectedItem();
+                BurpConfig.RequestListener listener = BurpConfig.openBrowserRequestListener(api, 8080);
+                if (listener != null) {
+                    browser.openBrowser((profile == null) ? BurpBrowser.BROWSER_PROFILE_DEFAULT : profile.getProfileKey(), listener.getListenerPort());
+                } else {
+                    JOptionPane.showMessageDialog(null, "fail Open Browser");
+                }
+            }
+        };
+        swCopy.execute();
     }//GEN-LAST:event_btnOpenBrowserActionPerformed
 
     private void cmbProfilePopupMenuWillBecomeVisible(javax.swing.event.PopupMenuEvent evt) {//GEN-FIRST:event_cmbProfilePopupMenuWillBecomeVisible
