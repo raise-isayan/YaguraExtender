@@ -151,7 +151,7 @@ public class BurpBrowser {
     public static File [] getBrowseExtensions() {
         Path burpDir = BurpConfig.getBurpSuiteDirectoryPath();
         Path launchJar = getBaseLaunchJar();
-        BurpExtension.api().logging().logToOutput("jar:" + launchJar.toAbsolutePath().toString());
+        //BurpExtension.api().logging().logToOutput("jar:" + launchJar.toAbsolutePath().toString());
         List<File> paths = new ArrayList<>();
         try {
             String [] extensions = ZipUtil.getSubDirectories(launchJar.toAbsolutePath().toFile(), BURP_CHROMIUM_BROWSER);
@@ -253,7 +253,7 @@ public class BurpBrowser {
     public List<String> getBrowserExecAndArgs(String profileKey, int port) {
         File [] extensionFiles = getBrowseExtensions();
         String extensions =  Arrays.stream(extensionFiles).map(x -> x.getAbsolutePath()).collect(Collectors.joining(","));
-        BurpExtension.api().logging().logToOutput("args;" + extensions);
+        //BurpExtension.api().logging().logToOutput("args;" + extensions);
         // chrome://version/ から情報取得
         final List<String> CHROME_ARGS = List.of(
                 "--disable-ipc-flooding-protection",
