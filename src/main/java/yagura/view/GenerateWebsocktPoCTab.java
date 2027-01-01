@@ -22,6 +22,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.EnumSet;
 import java.util.List;
@@ -504,12 +505,12 @@ public class GenerateWebsocktPoCTab extends javax.swing.JPanel implements Extens
     @Override
     public void setMessage(WebSocketMessage webSocketMessage) {
         this.webSocketMessage = webSocketMessage;
-        String guessCharset = StandardCharsets.ISO_8859_1.name();
+        String applyCharset = StandardCharsets.ISO_8859_1.name();
         final boolean useSecure;
         if (webSocketMessage.payload() != null) {
-            guessCharset = HttpUtil.getGuessCode(webSocketMessage.payload().getBytes());
-            if (guessCharset == null) {
-                guessCharset = StandardCharsets.UTF_8.name();
+            Charset guessCharset = HttpUtil.guessCharset(webSocketMessage.payload().getBytes());
+            if (guessCharset != null) {
+                applyCharset = StandardCharsets.UTF_8.name();
             }
         }
         HttpService service = webSocketMessage.upgradeRequest().httpService();
@@ -521,7 +522,7 @@ public class GenerateWebsocktPoCTab extends javax.swing.JPanel implements Extens
         final BurpExtension extenderImpl = BurpExtension.getInstance();
         this.chkUseWss.setSelected(useSecure);
         this.quickSearchTab.getEncodingComboBox().removeItemListener(encodingItemStateChanged);
-        this.quickSearchTab.renewEncodingList(guessCharset, extenderImpl.getSelectEncodingList());
+        this.quickSearchTab.renewEncodingList(applyCharset, extenderImpl.getSelectEncodingList());
         this.encodingItemStateChanged.itemStateChanged(null);
         this.quickSearchTab.getEncodingComboBox().addItemListener(encodingItemStateChanged);
     }

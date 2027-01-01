@@ -433,7 +433,7 @@ public final class MenuHander {
                 } else if (BurpConfig.CharacterSetMode.SPECIFIC_CHARACTER_SET.toIdent().equals(burpCharset.getMode())) {
                     return burpCharset.getCharacterSet();
                 } else if (BurpConfig.CharacterSetMode.RECOGNIZE_AUTO.toIdent().equals(burpCharset.getMode())) {
-                    return HttpUtil.getGuessCode(StringUtil.getBytesRaw(selectedText));
+                    return HttpUtil.guessCharset(StringUtil.getBytesRaw(selectedText)).name();
                 }
             }
         }

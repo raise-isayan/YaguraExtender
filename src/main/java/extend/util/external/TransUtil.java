@@ -212,7 +212,7 @@ public class TransUtil {
         if (selectCharset == null) {
             throw new IllegalArgumentException("charset is not null");
         }
-        String charset = (selectCharset.length() == 0) ? null : selectCharset;
+        String charset = selectCharset.length() == 0 ? null : selectCharset;
         String applyCharset = StandardCharsets.ISO_8859_1.name();
         String encode = value;
         try {
@@ -229,9 +229,9 @@ public class TransUtil {
                         break;
                     }
                     case URL_STANDARD: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(SmartCodec.toUrlDecode(value, StandardCharsets.ISO_8859_1))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(SmartCodec.toUrlDecode(value, StandardCharsets.ISO_8859_1)), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = SmartCodec.toUrlEncode(value, applyCharset, pattern, upperCase);
                         } else {
                             encode = SmartCodec.toUrlEncode(value, StandardCharsets.ISO_8859_1, pattern, upperCase);
@@ -260,9 +260,9 @@ public class TransUtil {
                     }
                     // Byte Hex
                     case BYTE_HEX: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = toByteHexEncode(value, applyCharset, upperCase);
                         } else {
                             encode = toByteHexEncode(value, StandardCharsets.ISO_8859_1.name(), upperCase);
@@ -271,9 +271,9 @@ public class TransUtil {
                     }
                     // Byte Hex
                     case BYTE_HEX1: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = toByteHex1Encode(value, applyCharset, pattern, upperCase);
                         } else {
                             encode = toByteHex1Encode(value, StandardCharsets.ISO_8859_1.name(), pattern, upperCase);
@@ -282,9 +282,9 @@ public class TransUtil {
                     }
                     // Byte Hex2
                     case BYTE_HEX2: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = toByteHex2Encode(value, applyCharset, pattern, upperCase);
                         } else {
                             encode = toByteHex2Encode(value, StandardCharsets.ISO_8859_1.name(), pattern, upperCase);
@@ -304,9 +304,9 @@ public class TransUtil {
 //                        }
 //                        break;
                     case BYTE_OCT: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = toByteOctEncode(value, applyCharset, pattern);
                         } else {
                             encode = toByteOctEncode(value, StandardCharsets.ISO_8859_1.name(), pattern);
@@ -314,9 +314,9 @@ public class TransUtil {
                         break;
                     }
                     case BYTE_BIN: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = toByteBinEncode(value, applyCharset, pattern);
                         } else {
                             encode = toByteBinEncode(value, StandardCharsets.ISO_8859_1.name(), pattern);
@@ -337,9 +337,9 @@ public class TransUtil {
 //                        break;
                     // QuotedPrintable
                     case QUOTEDPRINTABLE: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toUnQuotedPrintable(value, StandardCharsets.ISO_8859_1))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toUnQuotedPrintable(value, StandardCharsets.ISO_8859_1)), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = toQuotedPrintable(value, applyCharset);
                         } else {
                             encode = toQuotedPrintable(value, StandardCharsets.ISO_8859_1);
@@ -355,9 +355,9 @@ public class TransUtil {
                     case BASE64: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase64Decode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = CodecUtil.toBase64Encode(value, applyCharset);
                         } else {
                             encode = CodecUtil.toBase64Encode(value, StandardCharsets.ISO_8859_1);
@@ -368,9 +368,9 @@ public class TransUtil {
                     case BASE64_URLSAFE: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase64URLSafeDecode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = CodecUtil.toBase64URLSafeEncode(value, applyCharset);
                         } else {
                             encode = CodecUtil.toBase64URLSafeEncode(value, StandardCharsets.ISO_8859_1);
@@ -380,9 +380,9 @@ public class TransUtil {
                     // Base64 URLSafe
                     case BASE64_AND_URL: {
                         byte[] bytes = CodecUtil.toBase64Decode(SmartCodec.toUrlDecode(value, StandardCharsets.US_ASCII));
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = CodecUtil.toBase64Encode(SmartCodec.toUrlDecode(value, StandardCharsets.US_ASCII), applyCharset);
                         } else {
                             encode = CodecUtil.toBase64Encode(SmartCodec.toUrlDecode(value, StandardCharsets.US_ASCII), StandardCharsets.ISO_8859_1);
@@ -393,9 +393,9 @@ public class TransUtil {
                     case BASE58: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase58Decode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = CodecUtil.toBase58Encode(value, applyCharset);
                         } else {
                             encode = CodecUtil.toBase58Encode(value, StandardCharsets.ISO_8859_1);
@@ -406,9 +406,9 @@ public class TransUtil {
                     case BASE32: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase32Decode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = CodecUtil.toBase32Encode(value, applyCharset);
                         } else {
                             encode = CodecUtil.toBase32Encode(value, StandardCharsets.ISO_8859_1);
@@ -419,9 +419,9 @@ public class TransUtil {
                     case BASE16: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase16Decode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = CodecUtil.toBase16Encode(value, applyCharset);
                         } else {
                             encode = CodecUtil.toBase16Encode(value, StandardCharsets.ISO_8859_1);
@@ -438,9 +438,9 @@ public class TransUtil {
                         break;
                     }
                     case HTML_BYTE: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(SmartCodec.toHtmlDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(SmartCodec.toHtmlDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             encode = HttpUtil.toHtmlEncode(StringUtil.getBytesCharsetString(value, applyCharset));
                         } else {
                             encode = HttpUtil.toHtmlEncode(StringUtil.getBytesCharsetString(value, StandardCharsets.ISO_8859_1));
@@ -533,9 +533,9 @@ public class TransUtil {
                         break;
                     }
                     case URL_STANDARD: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(SmartCodec.toUrlDecode(value, StandardCharsets.ISO_8859_1))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(SmartCodec.toUrlDecode(value, StandardCharsets.ISO_8859_1)), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = SmartCodec.toUrlDecode(value, applyCharset);
                         } else {
                             decode = SmartCodec.toUrlDecode(value, StandardCharsets.ISO_8859_1);
@@ -564,9 +564,9 @@ public class TransUtil {
                     }
                     // Byte Hex
                     case BYTE_HEX: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = toByteHexDecode(value, applyCharset);
                         } else {
                             decode = toByteHexDecode(value, StandardCharsets.ISO_8859_1.name());
@@ -575,9 +575,9 @@ public class TransUtil {
                     }
                     // Byte Hex
                     case BYTE_HEX1: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = toByteDecode(value, applyCharset);
                         } else {
                             decode = toByteDecode(value, StandardCharsets.ISO_8859_1.name());
@@ -586,9 +586,9 @@ public class TransUtil {
                     }
                     // Byte Hex2
                     case BYTE_HEX2: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = toByteHex2Decode(value, applyCharset);
                         } else {
                             decode = toByteHex2Decode(value, StandardCharsets.ISO_8859_1.name());
@@ -608,9 +608,9 @@ public class TransUtil {
 //                        }
 //                        break;
                     case BYTE_OCT: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = toByteDecode(value, applyCharset);
                         } else {
                             decode = toByteDecode(value, StandardCharsets.ISO_8859_1.name());
@@ -618,9 +618,9 @@ public class TransUtil {
                         break;
                     }
                     case BYTE_BIN: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toByteBinDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toByteBinDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = toByteBinDecode(value, applyCharset);
                         } else {
                             decode = toByteBinDecode(value, StandardCharsets.ISO_8859_1.name());
@@ -641,9 +641,9 @@ public class TransUtil {
 //                        break;
                     // QuotedPrintable
                     case QUOTEDPRINTABLE: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(toUnQuotedPrintable(value, StandardCharsets.ISO_8859_1))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(toUnQuotedPrintable(value, StandardCharsets.ISO_8859_1)), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = toUnQuotedPrintable(value, applyCharset);
                         } else {
                             decode = toUnQuotedPrintable(value, StandardCharsets.ISO_8859_1);
@@ -659,9 +659,9 @@ public class TransUtil {
                     case BASE64: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase64Decode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = CodecUtil.toBase64Decode(value, applyCharset);
                         } else {
                             decode = CodecUtil.toBase64Decode(value, StandardCharsets.ISO_8859_1);
@@ -672,9 +672,9 @@ public class TransUtil {
                     case BASE64_URLSAFE: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase64URLSafeDecode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = CodecUtil.toBase64URLSafeDecode(value, applyCharset);
                         } else {
                             decode = CodecUtil.toBase64URLSafeDecode(value, StandardCharsets.ISO_8859_1);
@@ -684,9 +684,9 @@ public class TransUtil {
                     // Base64 URLSafe
                     case BASE64_AND_URL: {
                         byte[] bytes = CodecUtil.toBase64Decode(SmartCodec.toUrlDecode(value, StandardCharsets.US_ASCII));
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = CodecUtil.toBase64Decode(SmartCodec.toUrlDecode(value, StandardCharsets.US_ASCII), applyCharset);
                         } else {
                             decode = CodecUtil.toBase64Decode(SmartCodec.toUrlDecode(value, StandardCharsets.US_ASCII), StandardCharsets.ISO_8859_1);
@@ -697,9 +697,9 @@ public class TransUtil {
                     case BASE58: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase58Decode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = CodecUtil.toBase58Decode(value, applyCharset);
                         } else {
                             decode = CodecUtil.toBase58Decode(value, StandardCharsets.ISO_8859_1);
@@ -710,9 +710,9 @@ public class TransUtil {
                     case BASE32: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase32Decode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = CodecUtil.toBase32Decode(value, applyCharset);
                         } else {
                             decode = CodecUtil.toBase32Decode(value, StandardCharsets.ISO_8859_1);
@@ -723,9 +723,9 @@ public class TransUtil {
                     case BASE16: {
                         value = value.replaceAll("[\r\n]", ""); // 改行削除
                         byte[] bytes = CodecUtil.toBase16Decode(value);
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(bytes) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(bytes, charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = CodecUtil.toBase16Decode(value, applyCharset);
                         } else {
                             decode = CodecUtil.toBase16Decode(value, StandardCharsets.ISO_8859_1);
@@ -742,9 +742,9 @@ public class TransUtil {
                         break;
                     }
                     case HTML_BYTE: {
-                        String guessCode = (charset == null) ? HttpUtil.getUniversalGuessCode(StringUtil.getBytesRaw(SmartCodec.toHtmlDecode(value, StandardCharsets.ISO_8859_1.name()))) : charset;
-                        if (guessCode != null) {
-                            applyCharset = guessCode;
+                        Charset guessCharset = HttpUtil.guessCharset(StringUtil.getBytesRaw(SmartCodec.toHtmlDecode(value, StandardCharsets.ISO_8859_1.name())), charset);
+                        if (guessCharset != null) {
+                            applyCharset = guessCharset.name();
                             decode = SmartCodec.toHtmlDecode(value, applyCharset);
                         } else {
                             decode = SmartCodec.toHtmlDecode(value, StandardCharsets.ISO_8859_1.name());
