@@ -36,8 +36,6 @@ import java.awt.event.WindowListener;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import javax.swing.JFrame;
-import java.awt.BorderLayout;
-import java.awt.Frame;
 import java.util.EnumSet;
 import javax.swing.JMenuItem;
 import java.util.function.Predicate;
@@ -74,6 +72,7 @@ import yagura.model.ResultFilterProperty;
 import yagura.model.SendToProperty;
 import yagura.model.UniversalViewProperty;
 import yagura.view.BurpToolBar;
+import yagura.view.NorthStackPanel;
 import yagura.view.PopupMessage;
 
 /**
@@ -433,7 +432,6 @@ public class BurpExtension extends BurpExtensionImpl implements ExtensionUnloadi
 
     public void applyUniversalProperty() {
         MontoyaApi api = this.api();
-        Frame frame = BurpUtil.suiteFrame();
         UniversalViewProperty property = option.getUniversalViewProperty();
         if (this.toolbar == null && BurpConfig.isSupportApi(api, BurpConfig.SupportApi.PROXY_IS_INTERCEPT)) {
             this.toolbar = new BurpToolBar(api);
@@ -442,16 +440,19 @@ public class BurpExtension extends BurpExtensionImpl implements ExtensionUnloadi
         if (this.toolbar == null) {
             return;
         }
+        if (!(BurpUtil.suiteFrame() instanceof JFrame burpFrame)) {
+            return;
+        }
         EnumSet<UniversalViewProperty.BurpView> burpView = property.getBurpView();
         EnumSet<UniversalViewProperty.BurpToolBar> burpToolBar = property.getBurpToolBar();
         if (burpView.contains(UniversalViewProperty.BurpView.TOOL_BAR)) {
             api().userInterface().applyThemeToComponent(this.toolbar);
             this.toolbar.setFloatable(burpToolBar.contains(UniversalViewProperty.BurpToolBar.FLOATABLE));
-            frame.add(this.toolbar, BorderLayout.NORTH);
+            NorthStackPanel.install(burpFrame.getContentPane(), this.toolbar);
         } else {
             this.toolbar.setFloatable(burpToolBar.contains(UniversalViewProperty.BurpToolBar.FLOATABLE));
             this.toolbar.setFlotingBar(false);
-            frame.remove(this.toolbar);
+            NorthStackPanel.uninstall(burpFrame.getContentPane(), this.toolbar);
         }
     }
 
@@ -498,7 +499,7 @@ public class BurpExtension extends BurpExtensionImpl implements ExtensionUnloadi
             burpFrame.removeWindowListener(this.windowPopupListener);
             if (this.toolbar != null) {
                 this.toolbar.setFlotingBar(false);
-                burpFrame.remove(this.toolbar);
+                NorthStackPanel.uninstall(burpFrame.getContentPane(), this.toolbar);
                 this.toolbar.extensionUnloaded();
             }
         }
