@@ -219,6 +219,7 @@ public class BurpBrowser {
     public static Path getBrowsePath() {
         String chromeExec = "";
         BurpVersion.OSType os = BurpVersion.getOSType();
+        Path browserDir = getBrowseDirectoryPath().resolve(getBrowserVersion());
         switch (os) {
             case WINDOWS: {
                 chromeExec = "chrome.exe";
@@ -229,13 +230,16 @@ public class BurpBrowser {
                 break;
             }
             case MAC: {
-                chromeExec = "Chromium.app/Contents/MacOS/Chromium";
+                Path chromeDir = browserDir.resolve("Chromium.app");
+                if (chromeDir.toFile().exists()) {
+                    chromeExec = "Chromium.app/Contents/MacOS/Chromium";
+                } else {
+                    chromeExec = "Burp Browser.app/Contents/MacOS/Burp Browser";
+                }
                 break;
             }
         }
-        Path dir = getBrowseDirectoryPath();
-        Path path = Path.of(getBrowserVersion(), chromeExec);
-        return dir.resolve(path);
+        return browserDir.resolve(chromeExec);
     }
 
     public static void copyBrowserExtension() throws IOException {
